@@ -4,19 +4,21 @@ spring:
   # Configuration Kafka
   # ==============================
   kafka:
-    bootstrap-servers: localhost:29092
+    bootstrap-servers: kafka:29092  # utilise le nom du service Docker, pas localhost
+
     producer:
-       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-       value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
-       properties:
-       schema.registry.url: http://localhost:8081
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: http://schema-registry:8081  # correctement indenté
 
     consumer:
-        group-id: order-group
-        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-        value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
-        properties:
-        schema.registry.url: http://localhost:8081
+      group-id: order-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      properties:
+        schema.registry.url: http://schema-registry:8081
         specific.avro.reader: true
     # Adresse du broker Kafka (localhost pour Docker local)
 #    consumer:
