@@ -1,11 +1,13 @@
-package com.gh.demo.kafka.consumer;
+package java.com.gh.kafka.consumer;
 
 
-import com.gh.demo.model.Order;
-import com.gh.demo.service.OrderProcessingService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
+
+import java.com.gh.model.Order;
+import java.com.gh.service.OrderProcessingService;
 
 
 @Service

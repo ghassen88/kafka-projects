@@ -1,4 +1,4 @@
-package com.gh.demo.config;
+package java.com.gh.config;
 
 
 import org.springframework.context.annotation.Configuration;

@@ -1,6 +1,6 @@
-package com.gh.demo.config;
+package java.com.gh.config;
 
-import com.gh.demo.model.Order;
+
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.context.annotation.Bean;
@@ -10,6 +10,7 @@ import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.support.serializer.JacksonJsonDeserializer;
 
+import java.com.gh.model.Order;
 import java.util.HashMap;
 import java.util.Map;
 

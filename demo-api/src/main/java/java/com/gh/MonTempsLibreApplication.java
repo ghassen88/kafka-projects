@@ -1,4 +1,4 @@
-package com.gh.demo;
+package java.com.gh;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

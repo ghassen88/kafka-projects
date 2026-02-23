@@ -1,10 +1,12 @@
-package com.gh.demo.kafka.producer;
+package java.com.gh.kafka.producer;
 
 
 
-import com.gh.demo.model.Order;
+
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+
+import java.com.gh.model.Order;
 
 
 @Service

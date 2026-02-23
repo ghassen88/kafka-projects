@@ -1,4 +1,4 @@
-package com.gh.demo.model;
+package java.com.gh.model;
 
 // Package contenant les objets métier (DTO)
 

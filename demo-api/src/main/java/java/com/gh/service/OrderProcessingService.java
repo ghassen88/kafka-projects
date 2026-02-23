@@ -1,11 +1,13 @@
-package com.gh.demo.service;
+package java.com.gh.service;
 
 
-import com.gh.demo.model.Order;
-import com.gh.demo.repository.OrderRepository;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.com.gh.model.Order;
+import java.com.gh.repository.OrderRepository;
 
 @Service
 @RequiredArgsConstructor
