@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "Order",
+  "namespace": "com.gh.demo.model",
+  "fields": [
+    {"name": "customerName", "type": "string"},
+    {"name": "total", "type": "double"}
+  ]
+}

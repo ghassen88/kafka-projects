@@ -1,0 +1,65 @@
+spring:
+
+  # ==============================
+  # Configuration Kafka
+  # ==============================
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+       key-serializer: org.apache.kafka.common.serialization.StringSerializer
+       value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+       properties:
+       schema.registry.url: http://localhost:8081
+
+    consumer:
+        group-id: order-group
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+        properties:
+        schema.registry.url: http://localhost:8081
+        specific.avro.reader: true
+    # Adresse du broker Kafka (localhost pour Docker local)
+#    consumer:
+#      group-id: order-group
+#      auto-offset-reset: earliest
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring.json.trusted.packages: "*"
+#        spring.json.value.default.type: com.gh.demo.model.Order
+#        spring.json.use.type.headers: false
+#    consumer:
+#      group-id: order-group
+#      # Nom du groupe de consommateurs
+#      auto-offset-reset: earliest
+#      # Lire depuis le début si pas d'offset existant
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      # Désérialiseur des clés
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      # Désérialiseur des messages JSON
+#      properties:
+#        spring.json.trusted.packages: "*"
+#        spring.json.value.default.type: com.gh.demo.model.Order
+#        # Autorise tous les packages pour désérialiser les objets JSON
+
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      # Sérialiseur des clés
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      # Sérialiseur des messages JSON
+
+  # ==============================
+  # Configuration MySQL
+  # ==============================
+  datasource:
+    url: jdbc:mysql://localhost:3306/orders_db
+    # URL de connexion MySQL
+    username: root
+    # Utilisateur MySQL
+    password: root
+    # Mot de passe
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Driver JDBC pour MySQL 8.x
+  jpa:
+    hibernate:
+      ddl-auto: update      # update, create, create-drop, validate

@@ -1,0 +1,155 @@
+#version: "3.8"
+#
+#services:
+#
+#  # ==============================
+#  # Kafka (mode KRaft, pas besoin de Zookeeper)
+#  # ==============================
+#  kafka:
+#    image: bitnami/kafka:latest   # Image officielle Bitnami (stable, dernière version)
+#    container_name: kafka
+#    ports:
+#      - "9092:9092"        # Port pour les producers/consumers depuis la machine
+#      - "29092:29092"      # Port alternatif pour localhost
+#    environment:
+#      # Activer KRaft (nouvelle architecture Kafka)
+#      - KAFKA_ENABLE_KRAFT=yes
+#
+#      # Ce broker joue le rôle de broker et controller
+#      - KAFKA_CFG_PROCESS_ROLES=broker,controller
+#      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+#
+#      # Listeners : clients + controller interne
+#      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,PLAINTEXT_HOST://:29092,CONTROLLER://:9093
+#      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+#      - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+#
+#      # Quorum KRaft (metadata) : ici un seul broker
+#      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
+#
+#      # Empêche la création automatique de topics
+#      - KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE=false
+#
+#      # Autorise communication non sécurisée
+#      - ALLOW_PLAINTEXT_LISTENER=yes
+#
+#      # Identifiant unique du broker
+#      - KAFKA_CFG_NODE_ID=1
+#
+#    volumes:
+#      - kafka_data:/bitnami/kafka  # Persistance des messages et metadata
+#
+#  # ==============================
+#  # Kafka UI (interface graphique)
+#  # ==============================
+#  kafka-ui:
+#    image: provectuslabs/kafka-ui:latest
+#    container_name: kafka-ui
+#    depends_on:
+#      - kafka
+#    ports:
+#      - "8085:8080"  # Accessible depuis localhost:8085
+#    environment:
+#      - KAFKA_CLUSTERS_0_NAME=local
+#      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092
+#
+#  # ==============================
+#  # MySQL (Base de données pour les commandes)
+#  # ==============================
+#  mysql:
+#    image: mysql:8.0
+#    container_name: mysql
+#    restart: always
+#    environment:
+#      MYSQL_ROOT_PASSWORD: root       # Mot de passe root
+#      MYSQL_DATABASE: orders_db       # Base de données créée automatiquement
+#    ports:
+#      - "3306:3306"                   # Accessible depuis la machine
+#    volumes:
+#      - mysql_data:/var/lib/mysql     # Persistance des données MySQL
+#
+## ==============================
+## Volumes persistants
+## ==============================
+#volumes:
+#  kafka_data:
+#  # Stockage des logs/messages Kafka
+#  mysql_data:
+#  # Stockage des données MySQL
+version: "3.8"
+
+services:
+
+  # ==============================
+  # Kafka (mode KRaft, pas besoin de Zookeeper)
+  # ==============================
+  kafka:
+    image: bitnami/kafka:latest
+    container_name: kafka
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      - KAFKA_ENABLE_KRAFT=yes
+      - KAFKA_CFG_PROCESS_ROLES=broker,controller
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,PLAINTEXT_HOST://:29092,CONTROLLER://:9093
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
+      - KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE=false
+      - ALLOW_PLAINTEXT_LISTENER=yes
+      - KAFKA_CFG_NODE_ID=1
+    volumes:
+      - kafka_data:/bitnami/kafka
+
+  # ==============================
+  # Kafka UI (interface graphique)
+  # ==============================
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    depends_on:
+      - kafka
+    ports:
+      - "8085:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=local
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092
+
+  # ==============================
+  # Schema Registry (pour Avro)
+  # ==============================
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.3.0
+    container_name: schema-registry
+    depends_on:
+      - kafka
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: kafka:29092
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+
+  # ==============================
+  # MySQL (Base de données pour les commandes)
+  # ==============================
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: orders_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+# ==============================
+# Volumes persistants
+# ==============================
+volumes:
+  kafka_data:
+  mysql_data:
