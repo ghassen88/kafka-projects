@@ -59,7 +59,7 @@
 					<version>${spring-boot.version}</version>
 				</plugin>
 
-				<!-- Avro plugin -->
+				<!--&lt;!&ndash; Avro plugin &ndash;&gt;
 				<plugin>
 					<groupId>org.apache.avro</groupId>
 					<artifactId>avro-maven-plugin</artifactId>
@@ -74,7 +74,7 @@
 							</configuration>
 						</execution>
 					</executions>
-				</plugin>
+				</plugin>-->
 			</plugins>
 		</pluginManagement>
 	</build>
